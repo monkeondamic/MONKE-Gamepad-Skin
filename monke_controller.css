@@ -1,0 +1,210 @@
+/*
+ MONKE DualSense-style Gamepad Viewer skin
+ Background artwork: the exact controller image supplied in this project.
+ Gamepad Viewer custom CSS: https://gamepadviewer.com/
+
+ IMPORTANT:
+ 1. Put this CSS file and monke-controller.png in the same public folder.
+ 2. Replace the image URL below if your host does not allow relative assets.
+ 3. Use Gamepad Viewer with ?p=1&css=YOUR_PUBLIC_CSS_URL
+*/
+
+body {
+  background: transparent !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+.controller.custom {
+  position: relative;
+  width: 1355px;
+  height: 1161px;
+  margin: 0 !important;
+  background: url("monke-controller.png") center center / 1355px 1161px no-repeat !important;
+}
+
+/* Keep Gamepad Viewer controls from replacing the artwork. */
+.custom .quadrant,
+.custom .arrows,
+.custom .back,
+.custom .start {
+  display: none !important;
+}
+
+/* ---------------- STICKS ---------------- */
+.custom .sticks {
+  position: absolute;
+  left: 382px;
+  top: 470px;
+  width: 560px;
+  height: 130px;
+}
+
+.custom .stick {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: rgba(255,255,255,0.0);
+  border: 3px solid rgba(255,255,255,0.0);
+  transition: border-color .05s, background .05s;
+}
+
+/* The viewer moves the stick elements with the input. */
+.custom .stick.left  { left: 0; top: 0; }
+.custom .stick.right { left: 439px; top: 0; }
+
+.custom .stick.pressed {
+  border-color: rgba(255,255,255,.72);
+  background: rgba(255,255,255,.10);
+  box-shadow: 0 0 0 5px rgba(255,255,255,.08);
+}
+
+/* ---------------- FACE BUTTONS ---------------- */
+.custom .abxy {
+  position: absolute;
+  left: 1028px;
+  top: 212px;
+  width: 230px;
+  height: 240px;
+}
+
+.custom .button {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: rgba(255,255,255,0);
+  border: 3px solid rgba(255,255,255,0);
+  transition: background .04s, border-color .04s, box-shadow .04s;
+}
+
+/* Triangle */
+.custom .y { left: 14px; top: 0; }
+/* Circle */
+.custom .b { left: 111px; top: 96px; }
+/* Square */
+.custom .x { left: 0; top: 96px; }
+/* Cross */
+.custom .a { left: 14px; top: 174px; }
+
+.custom .button.pressed {
+  background: rgba(255,255,255,.18);
+  border-color: rgba(255,255,255,.82);
+  box-shadow: 0 0 14px rgba(255,255,255,.28);
+}
+
+/* ---------------- D-PAD ---------------- */
+.custom .dpad {
+  position: absolute;
+  left: 175px;
+  top: 260px;
+  width: 180px;
+  height: 190px;
+}
+
+.custom .face {
+  position: absolute;
+  box-sizing: border-box;
+  background: rgba(255,255,255,0);
+  border: 3px solid rgba(255,255,255,0);
+  border-radius: 14px;
+  transition: background .04s, border-color .04s, box-shadow .04s;
+}
+
+/* D-pad hit areas */
+.custom .face.up {
+  left: 46px; top: 0; width: 82px; height: 72px;
+}
+.custom .face.down {
+  left: 46px; top: 119px; width: 82px; height: 72px;
+}
+.custom .face.left {
+  left: 0; top: 48px; width: 76px; height: 82px;
+}
+.custom .face.right {
+  left: 104px; top: 48px; width: 76px; height: 82px;
+}
+
+.custom .face.pressed {
+  background: rgba(255,255,255,.20);
+  border-color: rgba(255,255,255,.82);
+  box-shadow: 0 0 12px rgba(255,255,255,.25);
+}
+
+/* ---------------- SHOULDER BUTTONS ---------------- */
+.custom .bumpers {
+  position: absolute;
+  left: 170px;
+  top: 125px;
+  width: 1015px;
+  height: 55px;
+}
+
+.custom .bumper {
+  position: absolute;
+  width: 250px;
+  height: 48px;
+  background: transparent;
+  border-radius: 25px;
+  border: 3px solid transparent;
+  box-sizing: border-box;
+  transition: all .04s;
+}
+
+.custom .bumper.left  { left: 0; }
+.custom .bumper.right { right: 0; }
+
+.custom .bumper.pressed {
+  background: rgba(255,255,255,.16);
+  border-color: rgba(255,255,255,.75);
+  box-shadow: 0 0 14px rgba(255,255,255,.25);
+}
+
+/* ---------------- TRIGGERS ---------------- */
+.custom .triggers {
+  position: absolute;
+  left: 170px;
+  top: 90px;
+  width: 1015px;
+  height: 115px;
+}
+
+.custom .trigger {
+  position: absolute;
+  width: 250px;
+  height: 105px;
+  background: transparent;
+  border-radius: 40px;
+  border: 3px solid transparent;
+  box-sizing: border-box;
+  opacity: 0;
+}
+
+.custom .trigger.left  { left: 0; }
+.custom .trigger.right { right: 0; }
+
+.custom .trigger.pressed,
+.custom .trigger:active {
+  opacity: 1;
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.68);
+  box-shadow: 0 0 14px rgba(255,255,255,.22);
+}
+
+/* ---------------- TOUCHPAD / PS BUTTON ----------------
+   These selectors are harmless on Gamepad Viewer versions that don't expose
+   these controls. On versions that do, they provide a simple white flash.
+*/
+.custom .touchpad.pressed,
+.custom .ps.pressed,
+.custom .home.pressed {
+  filter: brightness(1.55);
+}
+
+/* Keep all overlay elements click-through. */
+.custom * {
+  pointer-events: none;
+}
